@@ -3,5 +3,11 @@
 !/.gitignore
 !/README.md
 !/templates/
+/templates/*
+!/templates/ktc/
 !/images/
+/images/*
+!/images/logo/
 !/docs/
+/docs/*
+!/docs/guides/
