@@ -1,0 +1,7 @@
+# On ignore tout par défaut : ce dépôt ne suit QUE le code spécifique.
+/*
+!/.gitignore
+!/README.md
+!/templates/
+!/images/
+!/docs/

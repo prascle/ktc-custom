@@ -1,0 +1,1000 @@
+@charset "UTF-8";
+/* ==========================================================================
+   KTC — template enfant de Cassiopeia
+   Livraison 1 (socle) : palette P3, boutons, badges, encadré, pied de page.
+
+   Palette P3 (arbitrage M02 du 04/11) :
+   - bleu agapanthe  : structure, liens, en-tête, badges «À savoir» ;
+   - granit rose     : boutons et actions.
+   Cette feuille est chargée en dernier (après template.css, theme.colors_standard
+   et le style en ligne du index.php) : les valeurs ci-dessous priment.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Palette P3 et pilotage du thème Cassiopeia
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette KTC */
+  --ktc-bleu: #46609c;         /* bleu agapanthe — structure, liens, en-tête */
+  --ktc-bleu-fonce: #33477c;   /* variante foncée — survol, dégradé d'en-tête */
+  --ktc-bleu-clair: #eaeef9;   /* teinte claire — fonds, encadrés, pied de page */
+  --ktc-rose: #b06a5f;         /* granit rose — boutons, actions, accents */
+  --ktc-rose-fonce: #96564b;   /* granit rose foncé — survol des boutons */
+  --ktc-rose-clair: #f7eae6;   /* teinte claire du granit rose */
+  --ktc-etude: #5d6b78;        /* badge « à l'étude » — gris */
+  --ktc-encours: #c77d2b;      /* badge « en cours » — ambre */
+  --ktc-termine: #3f7d4e;      /* badge « terminé » — vert */
+
+  /* Pilotage de Cassiopeia */
+  --hue: 222;                                   /* déclinaisons du bleu agapanthe */
+  --cassiopeia-color-primary: var(--ktc-bleu);       /* en-tête, boutons */
+  --cassiopeia-color-hover: var(--ktc-bleu-fonce);  /* dégradé de l'en-tête */
+  --cassiopeia-color-link: var(--ktc-bleu);
+  --link-color: var(--ktc-bleu);
+  --link-color-rgb: 70, 96, 156;
+  --link-hover-color: var(--ktc-bleu-fonce);
+  --link-hover-color-rgb: 51, 71, 124;
+  --template-special-color: var(--ktc-bleu-fonce);
+
+  /* Coins légèrement arrondis (champs, menus déroulants, cartes) */
+  --border-radius: .375rem;
+}
+
+/* En-tête — bleu agapanthe garanti : Cassiopeia peint l'en-tête (.container-header)
+   avec un dégradé (background-image) posé PAR-DESSUS la couleur de fond ;
+   on fixe les deux explicitement, du bleu agapanthe vers sa variante foncée. */
+.container-header {
+  background-color: var(--ktc-bleu);
+  background-image: linear-gradient(135deg, var(--ktc-bleu) 0%, var(--ktc-bleu-fonce) 100%);
+}
+
+/* En-tête compact (retour du test visuel du 05/11) : le logo s'affichait à sa
+   taille naturelle et la description sur sa propre ligne — beaucoup trop de
+   hauteur consommée. Logo réduit, description sur la même ligne, bande
+   d'éventuels modules d'information (positions topbar / below-top) fine et
+   alignée à droite. */
+.container-header .navbar-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.container-header .brand-logo img {
+  height: 3rem;
+  width: auto;
+}
+
+.container-header .site-description {
+  font-size: .95rem;
+  line-height: 1.2;
+}
+
+.container-topbar,
+.container-below-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: .25rem .75rem;
+  font-size: .875rem;
+}
+
+@media (max-width: 575.98px) {
+  .container-header .brand-logo img {
+    height: 2.25rem;
+  }
+
+  .container-header .site-description {
+    font-size: .85rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Boutons — pleins, coins arrondis, granit rose (décision D22)
+   -------------------------------------------------------------------------- */
+.btn {
+  border-radius: .65rem;
+}
+
+.btn-primary {
+  --btn-bg: var(--ktc-rose);
+  --btn-border-color: var(--ktc-rose);
+  --btn-hover-bg: var(--ktc-rose-fonce);
+  --btn-hover-border-color: var(--ktc-rose-fonce);
+  --btn-active-bg: var(--ktc-rose-fonce);
+  --btn-active-border-color: var(--ktc-rose-fonce);
+  --btn-focus-shadow-rgb: 176, 106, 95;
+  background-color: var(--ktc-rose);
+  border-color: var(--ktc-rose);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--ktc-rose-fonce);
+  border-color: var(--ktc-rose-fonce);
+}
+
+/* --------------------------------------------------------------------------
+   3. Badges de statut (arbitrage B) + étiquette « Nouveau »
+   À utiliser dans les articles/fiches : <span class="badge badge-ktc-etude">…
+   -------------------------------------------------------------------------- */
+.badge-ktc-etude {
+  background-color: var(--ktc-etude);
+}
+
+.badge-ktc-encours {
+  background-color: var(--ktc-encours);
+}
+
+.badge-ktc-termine {
+  background-color: var(--ktc-termine);
+}
+
+.badge-ktc-nouveau {
+  background-color: var(--ktc-rose);
+}
+
+/* --------------------------------------------------------------------------
+   4. Encadré « À savoir » (règles, conseils — décision D22)
+   <div class="ktc-astuce"><p>…</p></div>
+   -------------------------------------------------------------------------- */
+.ktc-astuce {
+  background-color: var(--ktc-bleu-clair);
+  border: 0;
+  border-inline-start: .3rem solid var(--ktc-bleu);
+  border-radius: .5rem;
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem;
+}
+
+.ktc-astuce > :first-child {
+  margin-top: 0;
+}
+
+.ktc-astuce > :last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Pied de page — teinte bleu agapanthe claire
+   Cassiopeia peint le pied de page (.footer) avec un dégradé posé en
+   background-image PAR-DESSUS la couleur de fond : il faut l'annuler
+   explicitement, et rendre le texte sombre (Cassiopeia le met en blanc).
+   -------------------------------------------------------------------------- */
+.container-footer.footer {
+  margin-top: 2rem;
+  background-color: var(--ktc-bleu-clair);
+  background-image: none;
+  color: var(--ktc-bleu-fonce);
+  border-top: 1px solid #dbe1f0;
+}
+
+.container-footer .grid-child {
+  padding: 1.25rem .5rem;
+}
+
+.container-footer.footer a:not(.btn),
+.container-footer.footer .btn-link {
+  color: var(--ktc-bleu-fonce);
+}
+
+.container-footer.footer a:not(.btn):hover,
+.container-footer.footer a:not(.btn):focus,
+.container-footer.footer .btn-link:hover,
+.container-footer.footer .btn-link:focus {
+  color: var(--ktc-rose-fonce);
+}
+
+.container-footer.footer .metismenu.mod-menu .mm-collapse {
+  background: var(--ktc-bleu-clair);
+}
+
+/* --------------------------------------------------------------------------
+   6. Détails soignés — animations sobres, pas de clignotement (D23)
+   -------------------------------------------------------------------------- */
+.card {
+  transition: box-shadow .25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 .35rem 1rem #0000001f;
+}
+
+/* Défilement fluide pour les ancres (sommaires des articles longs) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Menu mobile — burger et grandes entrées avec icônes (arbitrage M1)
+   Sur écran large (≥ 992 px) : menu horizontal classique, aucun changement.
+   Sur mobile et tablette (< 992 px) : bouton « Menu » (burger) dans l'en-tête ;
+   ouvert, le menu se déploie en panneau clair à entrées généreuses avec
+   icônes, conformes à la maquette M1 validée au laboratoire (04/11).
+   Le bouton et le panneau sont ajoutés dans index.php (bascule par script).
+   -------------------------------------------------------------------------- */
+.ktc-burger {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .ktc-burger {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .5rem .9rem;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: .5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .ktc-burger-lines {
+    position: relative;
+    flex: none;
+    width: 1.3rem;
+    height: 1rem;
+    border-top: .19rem solid currentColor;
+    border-bottom: .19rem solid currentColor;
+  }
+
+  .ktc-burger-lines::after {
+    content: "";
+    position: absolute;
+    top: .26rem;
+    right: 0;
+    left: 0;
+    border-top: .19rem solid currentColor;
+  }
+
+  .ktc-menu-list {
+    display: none;
+    flex: 1 0 100%;
+    margin-top: .75rem;
+    background-color: #fff;
+    border-radius: .5rem;
+    box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .25);
+    overflow: hidden;
+  }
+
+  .ktc-menu-list.ktc-open {
+    display: block;
+  }
+
+  .container-header .mod-menu > li {
+    border-bottom: 0;
+  }
+
+  .container-header .mod-menu > li > a,
+  .container-header .mod-menu > li > span,
+  .container-header .mod-menu > li > button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ktc-bleu-fonce);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #f0f2f5;
+    text-decoration: none;
+  }
+
+  .container-header .mod-menu > li:last-child > a,
+  .container-header .mod-menu > li:last-child > span,
+  .container-header .mod-menu > li:last-child > button {
+    border-bottom: 0;
+  }
+
+  /* Sous-menus : texte sombre dans le panneau clair */
+  .container-header .mod-menu .mod-menu__sub a,
+  .container-header .mod-menu .mod-menu__sub span {
+    color: var(--ktc-bleu-fonce);
+  }
+
+  .container-header .mod-menu .mod-menu__sub > li > a {
+    padding: .75rem 1.25rem .75rem 2.6rem;
+    font-size: 1rem;
+    border-bottom: 1px solid #f0f2f5;
+  }
+
+  .container-header .mm-collapse {
+    background-color: #fff;
+  }
+
+  /* Icônes des entrées — l'ordre suit le menu principal (D20) :
+     Accueil, La maison, La SCI, Assemblées, Travaux, Vie familiale,
+     Connexion/Espace associés, Contact. Ajuster ici si le menu évolue. */
+  .container-header .mod-menu > li:nth-of-type(1) > :is(a, span, button)::before { content: "🏠"; }
+  .container-header .mod-menu > li:nth-of-type(2) > :is(a, span, button)::before { content: "🏡"; }
+  .container-header .mod-menu > li:nth-of-type(3) > :is(a, span, button)::before { content: "🏛️"; }
+  .container-header .mod-menu > li:nth-of-type(4) > :is(a, span, button)::before { content: "📅"; }
+  .container-header .mod-menu > li:nth-of-type(5) > :is(a, span, button)::before { content: "🔨"; }
+  .container-header .mod-menu > li:nth-of-type(6) > :is(a, span, button)::before { content: "👨‍👩‍👧‍👦"; }
+  .container-header .mod-menu > li:nth-of-type(7) > :is(a, span, button)::before { content: "🔑"; }
+  .container-header .mod-menu > li:nth-of-type(8) > :is(a, span, button)::before { content: "✉️"; }
+}
+
+/* --------------------------------------------------------------------------
+   8. Bande de connexion (position topbar) — fine et sur une seule ligne
+   Décision de Paul du 05/11 : le module de connexion reste en haut à droite ;
+   « Bonjour … » et le bouton Déconnexion sur la même ligne ( Markup :
+   .mod-login-logout > .login-greeting puis .logout-button ). Pour les
+   visiteurs, le formulaire s'affiche de façon compacte (identifiant, mot
+   de passe, bouton) ; « Se souvenir de moi » et liens d'oubli restent sur
+   la page Connexion.
+   -------------------------------------------------------------------------- */
+.container-topbar .mod-login-logout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin: 0;
+}
+
+.container-topbar .mod-login-logout .login-greeting,
+.container-topbar .mod-login-logout .logout-button {
+  margin: 0;
+}
+
+.container-topbar .mod-login-logout .btn,
+.container-topbar .mod-login .btn {
+  padding: .2rem .75rem;
+  font-size: .875rem;
+}
+
+.container-topbar .mod-login {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .4rem;
+  margin: 0;
+}
+
+.container-topbar .mod-login .form-group {
+  margin: 0;
+}
+
+.container-topbar .mod-login .mod-login__username,
+.container-topbar .mod-login .mod-login__password {
+  display: flex;
+}
+
+.container-topbar .mod-login .input-group {
+  width: auto;
+}
+
+.container-topbar .mod-login .input-group .form-control {
+  width: 10rem;
+}
+
+.container-topbar .mod-login .mod-login__submit .btn {
+  width: auto;
+}
+
+.container-topbar .mod-login .mod-login__remember,
+.container-topbar .mod-login .mod-login__options {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   9. Carrousel de l'accueil (arbitrage D21) — photos pleine largeur
+   Module « Contenu personnalisé » en position Bannière, affecté à la page
+   d'accueil uniquement (voir docs/guides/03-accueil-et-listes.md) :
+   <div class="ktc-carrousel">
+     <div class="ktc-carrousel-piste">
+       <figure><img src="images/accueil/…" alt="…" loading="lazy"></figure>…
+     </div>
+     <button class="ktc-carrousel-fleche ktc-precedente" type="button">‹</button>
+     <button class="ktc-carrousel-fleche ktc-suivante" type="button">›</button>
+     <div class="ktc-carrousel-points"></div>
+   </div>
+   La piste défile nativement (doigt, molette, trackpad) ; le script ajouté
+   dans index.php crée les points et branche les flèches.
+   -------------------------------------------------------------------------- */
+.ktc-carrousel {
+  position: relative;
+  background-color: var(--ktc-bleu-fonce);
+}
+
+.ktc-carrousel-piste {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox : pas de barre de défilement visible */
+}
+
+.ktc-carrousel-piste::-webkit-scrollbar {
+  display: none; /* Chrome, Edge, Safari */
+}
+
+.ktc-carrousel-piste figure {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.ktc-carrousel-piste img {
+  display: block;
+  width: 100%;
+  height: clamp(15rem, 38vw, 34rem);
+  object-fit: cover;
+}
+
+.ktc-carrousel-fleche {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0 .15rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ktc-bleu-fonce);
+  background-color: rgba(255, 255, 255, .88);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ktc-carrousel-fleche:hover,
+.ktc-carrousel-fleche:focus-visible {
+  color: var(--ktc-rose-fonce);
+  background-color: #fff;
+}
+
+.ktc-carrousel-fleche.ktc-precedente {
+  left: .9rem;
+}
+
+.ktc-carrousel-fleche.ktc-suivante {
+  right: .9rem;
+}
+
+.ktc-carrousel-points {
+  position: absolute;
+  bottom: .9rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.ktc-carrousel-points button {
+  width: .65rem;
+  height: .65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, .55);
+  cursor: pointer;
+}
+
+.ktc-carrousel-points button:hover {
+  background-color: rgba(255, 255, 255, .9);
+}
+
+.ktc-carrousel-points button.actif {
+  background-color: var(--ktc-rose);
+}
+
+/* --------------------------------------------------------------------------
+   10. Listes d'articles en cartes (arbitrage L1) + mot d'accueil
+   Les pages « Blog d'une catégorie » affichent chaque article en carte
+   blanche : image d'introduction au format 16/9, titre et texte dessous.
+   L'image d'une carte se choisit dans l'article, onglet « Images et
+   liens → Image d'introduction ». Tout repose sur les classes standards
+   de com_content (.blog-item, .item-image, .item-content) ; la page
+   vedette de l'accueil porte .blog-featured (le noyau 6.2.0 ne produit
+   pas de classe com-content-featured-blog — constat du 07/11) ; la
+   troncature du texte passe par les overrides html/com_content/category/
+   blog_item.php et html/com_content/featured/default_item.php (texte
+   encapsulé dans .ktc-intro).
+   -------------------------------------------------------------------------- */
+.com-content-category-blog .blog-item,
+.blog-featured .blog-item {
+  background-color: #fff;
+  border: 1px solid #d5dcee;
+  border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(51, 71, 124, .07);
+  overflow: hidden;
+  transition: box-shadow .25s ease;
+}
+
+.com-content-category-blog .blog-item:hover,
+.blog-featured .blog-item:hover {
+  box-shadow: 0 .5rem 1.25rem rgba(51, 71, 124, .18);
+}
+
+/* En colonnes (masonry), une carte ne doit jamais être coupée en deux */
+.com-content-category-blog .blog-item,
+.blog-featured .blog-item {
+  break-inside: avoid;
+}
+
+.com-content-category-blog .blog-item .item-image,
+.blog-featured .blog-item .item-image {
+  margin: 0;
+}
+
+.com-content-category-blog .blog-item .item-image img,
+.blog-featured .blog-item .item-image img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.com-content-category-blog .blog-item .item-content,
+.blog-featured .blog-item .item-content {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.com-content-category-blog .blog-item .item-content > :first-child,
+.blog-featured .blog-item .item-content > :first-child {
+  margin-top: 0;
+}
+
+.com-content-category-blog .blog-item .item-content > :last-child,
+.blog-featured .blog-item .item-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Texte de la carte tronqué à 3 lignes (retour du test du 06/11) :
+   sans coupure « Lire la suite » dans l'article, le texte d'intro affiché
+   dans les listes est le texte entier. Les overrides html/com_content/
+   category/blog_item.php et html/com_content/featured/default_item.php
+   encadrent ce texte dans .ktc-intro et cette règle le raccourcit
+   automatiquement — les cartes restent succinctes quel que soit le rédacteur. */
+.com-content-category-blog .blog-item .item-content .ktc-intro,
+.blog-featured .blog-item .item-content .ktc-intro {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Mot d'accueil (module « Contenu personnalisé », position Bannière,
+   sous le carrousel) : <div class="ktc-bienvenue">…</div> */
+.ktc-bienvenue {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.ktc-bienvenue > :first-child {
+  margin-top: 0;
+}
+
+.ktc-bienvenue > :last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   11. Fiche chantier (arbitrage B) + sommaire automatique des articles
+   La fiche chantier est rendue par l'override html/com_content/article/
+   default.php à partir des champs du groupe « Fiche chantier » (Statut du
+   chantier, Avancement, Budget estimé, Coût constaté, Date de décision) :
+   le rédacteur n'écrit aucun HTML. Le sommaire des articles longs est
+   généré par le script du index.php (au moins 3 sous-titres) et inséré
+   en tête du texte.
+   -------------------------------------------------------------------------- */
+.ktc-fiche-chantier {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #fff;
+  border: 1px solid #d5dcee;
+  border-radius: .75rem;
+}
+
+.ktc-fiche-chantier .badge {
+  align-self: flex-start;
+}
+
+.ktc-chantier-avancement {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.ktc-chantier-barre {
+  flex: 1 1 12rem;
+  max-width: 20rem;
+  height: .55rem;
+  background-color: var(--ktc-bleu-clair);
+  border-radius: .3rem;
+  overflow: hidden;
+}
+
+.ktc-chantier-barre > span {
+  display: block;
+  height: 100%;
+  background-color: var(--ktc-bleu);
+  border-radius: .3rem;
+  transition: width .3s ease;
+}
+
+/* Couleur de la barre selon le statut : bleu (à l'étude / à programmer) */
+.ktc-chantier-barre.ktc-barre-encours > span {
+  background-color: var(--ktc-encours);
+}
+
+.ktc-chantier-barre.ktc-barre-termine > span {
+  background-color: var(--ktc-termine);
+}
+
+.ktc-chantier-pourcentage {
+  font-weight: 600;
+  color: var(--ktc-bleu-fonce);
+}
+
+.ktc-chantier-chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+}
+
+.ktc-chantier-chiffres > div {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+
+.ktc-chantier-etiquette {
+  font-size: .875rem;
+  color: #5d6b78;
+}
+
+.ktc-chantier-chiffres strong {
+  font-size: 1.05rem;
+  color: var(--ktc-bleu-fonce);
+}
+
+/* Sommaire automatique (généré par le script du index.php) */
+.ktc-sommaire {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--ktc-bleu-clair);
+  border-inline-start: .3rem solid var(--ktc-bleu);
+  border-radius: .5rem;
+}
+
+.ktc-sommaire-titre {
+  margin: 0 0 .5rem;
+  font-weight: 600;
+  color: var(--ktc-bleu-fonce);
+}
+
+.ktc-sommaire ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.ktc-sommaire li {
+  margin: .2rem 0;
+}
+
+.ktc-sommaire li.ktc-niveau-h3 {
+  margin-left: 1.25rem;
+}
+
+.ktc-sommaire li.ktc-niveau-h4 {
+  margin-left: 2.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Mode sombre (arbitrage S + D23) — piloté par l'attribut data-ktc-theme
+   sur <html>, posé avant le premier rendu par le script du index.php selon
+   le réglage du panneau « Confort » : auto (préférence de l'appareil),
+   clair ou sombre. L'en-tête garde son identité bleue, assombrie la nuit ;
+   le reste du site passe sur des teintes nocturnes sans gris trop clair.
+   -------------------------------------------------------------------------- */
+html[data-ktc-theme="sombre"] {
+  color-scheme: dark; /* champs, ascenseurs et composants natifs suivent */
+  --ktc-bleu: #8aa1d8; /* liens lisibles sur fond sombre */
+  --ktc-bleu-fonce: #b6c3ec; /* rôle nocturne : couleur de texte accentuée */
+  --ktc-bleu-clair: #252d45; /* fonds « clairs » de jour, sombres la nuit */
+  --ktc-rose: #c98277;
+  --ktc-rose-fonce: #dc9484;
+  --ktc-etude: #93a0af;
+  --bs-body-bg: #141927;
+  --bs-body-color: #e6e9f2;
+  --bs-border-color: #343e5a;
+  /* .text-muted (bloc de détails des articles : auteur, dates, clics…)
+     garde sinon le gris sombre de jour, peu lisible la nuit. */
+  --secondary-color: #a3aec0;
+  --cassiopeia-color-primary: #46609c;
+  --cassiopeia-color-hover: #33477c;
+}
+
+html[data-ktc-theme="sombre"] body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+/* En-tête : identité bleue assombrie */
+html[data-ktc-theme="sombre"] .container-header {
+  background-color: #1c2749;
+  background-image: linear-gradient(135deg, #1c2749 0%, #131b36 100%);
+}
+
+/* Panneau du burger et sous-menus : fond nocturne */
+html[data-ktc-theme="sombre"] .ktc-menu-list,
+html[data-ktc-theme="sombre"] .container-header .mm-collapse {
+  background-color: #1a2133;
+}
+
+html[data-ktc-theme="sombre"] .container-header .mod-menu > li > a,
+html[data-ktc-theme="sombre"] .container-header .mod-menu > li > span,
+html[data-ktc-theme="sombre"] .container-header .mod-menu > li > button,
+html[data-ktc-theme="sombre"] .container-header .mod-menu .mod-menu__sub > li > a {
+  border-bottom-color: #2b3350;
+}
+
+/* Cartes des listes et fiche chantier */
+html[data-ktc-theme="sombre"] .com-content-category-blog .blog-item,
+html[data-ktc-theme="sombre"] .blog-featured .blog-item,
+html[data-ktc-theme="sombre"] .ktc-fiche-chantier {
+  background-color: #1f2740;
+  border-color: #343e5a;
+}
+
+/* Carrousel : le fond derrière les photos reste très sombre */
+html[data-ktc-theme="sombre"] .ktc-carrousel {
+  background-color: #0f1421;
+}
+
+/* Étiquettes de la fiche chantier */
+html[data-ktc-theme="sombre"] .ktc-chantier-etiquette {
+  color: #a3aec0;
+}
+
+/* Pied de page */
+html[data-ktc-theme="sombre"] .container-footer.footer {
+  border-top-color: #343e5a;
+}
+
+/* Modules encadrés (positions « card ») */
+html[data-ktc-theme="sombre"] .card {
+  background-color: #1f2740;
+  border-color: #343e5a;
+  color: var(--bs-body-color);
+}
+
+html[data-ktc-theme="sombre"] .card-header {
+  background-color: #252d45;
+  border-bottom-color: #343e5a;
+}
+
+/* Tableaux d'articles */
+html[data-ktc-theme="sombre"] .table {
+  --bs-table-bg: #1f2740;
+  --bs-table-color: var(--bs-body-color);
+  border-color: #343e5a;
+}
+
+/* Panneau « Confort » et barre basse en mode sombre */
+html[data-ktc-theme="sombre"] .ktc-confort {
+  background-color: #1a2133;
+  border-color: #343e5a;
+}
+
+html[data-ktc-theme="sombre"] .ktc-confort-titre {
+  color: #a3aec0;
+}
+
+html[data-ktc-theme="sombre"] .ktc-bb {
+  background-color: #161d30;
+  border-top-color: #343e5a;
+}
+
+html[data-ktc-theme="sombre"] .ktc-bb-item {
+  color: #a3aec0;
+}
+
+/* --------------------------------------------------------------------------
+   13. Réglages de confort (D24) et barre basse mobile (arbitrage BB).
+   Le panneau « Confort » de l'en-tête (icône visible sur tous les écrans)
+   regroupe mode d'affichage et taille du texte ; l'entrée « Réglages » du
+   burger (mobile) ouvre le même panneau. La barre basse s'affiche sur
+   smartphone et tablette uniquement (< 992 px).
+   -------------------------------------------------------------------------- */
+.container-nav {
+  position: relative;
+}
+
+.ktc-confort-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.05rem;
+  color: #fff;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ktc-confort-bouton:hover,
+.ktc-confort-bouton:focus-visible {
+  background-color: rgba(255, 255, 255, .15);
+}
+
+.ktc-confort {
+  display: none;
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  z-index: 1030;
+  min-width: 15rem;
+  padding: 1rem 1.25rem;
+  background-color: #fff;
+  border: 1px solid #d5dcee;
+  border-radius: .75rem;
+  box-shadow: 0 .5rem 1.25rem rgba(51, 71, 124, .18);
+}
+
+.ktc-confort.ktc-open {
+  display: block;
+}
+
+.ktc-confort-titre {
+  margin: 0 0 .4rem;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #5d6b78;
+}
+
+.ktc-confort-titre + .ktc-confort-choix {
+  margin-bottom: .9rem;
+}
+
+.ktc-confort-choix {
+  display: flex;
+  gap: .35rem;
+}
+
+.ktc-confort-choix button {
+  flex: 1;
+  padding: .35rem .5rem;
+  font-size: .875rem;
+  color: var(--ktc-bleu-fonce);
+  background-color: var(--ktc-bleu-clair);
+  border: 0;
+  border-radius: .45rem;
+  cursor: pointer;
+}
+
+.ktc-confort-choix button.actif {
+  color: #fff;
+  background-color: var(--ktc-bleu);
+}
+
+/* Entrée « Réglages » du burger : icône sur mobile, absente du menu
+   horizontal des grands écrans (classe dédiée, indépendante de l'ordre) */
+@media (max-width: 991.98px) {
+  .container-header .mod-menu > li.ktc-li-reglages > button::before {
+    content: "\00269B\FE0F"; /* engrenage */
+  }
+}
+
+@media (min-width: 992px) {
+  .container-header .mod-menu > li.ktc-li-reglages {
+    display: none;
+  }
+}
+
+/* Taille du texte (moyenne = taille native du site) */
+html.ktc-taille-petite {
+  font-size: 93.75%; /* 15 px */
+}
+
+html.ktc-taille-grande {
+  font-size: 118.75%; /* 19 px */
+}
+
+/* Barre basse BB : construction par script depuis le menu réel */
+.ktc-bb {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .ktc-bb {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    display: flex;
+    justify-content: space-around;
+    padding: .3rem .25rem calc(.3rem + env(safe-area-inset-bottom, 0));
+    background-color: #fff;
+    border-top: 1px solid #d5dcee;
+    box-shadow: 0 -.2rem .6rem rgba(51, 71, 124, .12);
+  }
+
+  .ktc-bb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .1rem;
+    padding: .25rem .5rem;
+    font-size: .72rem;
+    line-height: 1.2;
+    color: #5d6b78;
+    background-color: transparent;
+    border: 0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .ktc-bb-icone {
+    font-size: 1.3rem;
+  }
+
+  .ktc-bb-item.actif {
+    color: var(--ktc-rose);
+    font-weight: 600;
+  }
+
+  /* Le contenu ne passe pas sous la barre */
+  body {
+    padding-bottom: 4.4rem;
+  }
+
+  /* Le bouton « retour en haut » ne chevauche pas la barre */
+  .back-to-top-link {
+    bottom: 5rem;
+  }
+}
+
+/* Ordre des éléments de la barre d'en-tête sur mobile (retour du test du
+   06/11) : le bouton Confort reste sur la ligne du burger, à droite ;
+   seul le panneau du burger (largeur 100 %) passe à la ligne en dessous. */
+@media (max-width: 991.98px) {
+  .container-nav .ktc-burger {
+    order: 1;
+  }
+
+  .container-nav .ktc-confort-bouton {
+    order: 2;
+  }
+
+  .container-nav .container-search {
+    order: 3;
+  }
+
+  .container-nav .ktc-menu-list {
+    order: 4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Invités (retour du 08/11) — bandeau, menus et barre basse réservés
+   aux connectés (voir index.php, écart 7 : l'en-tête entier est sauté pour
+   les visiteurs non connectés). La classe ktc-invite est posée sur <body>
+   pour ces visiteurs : elle annule la marge basse que la section 13 réserve
+   à la barre BB sur smartphone (pas de barre, pas de marge).
+   -------------------------------------------------------------------------- */
+body.ktc-invite {
+  padding-bottom: 0;
+}
